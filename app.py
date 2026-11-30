@@ -2,6 +2,8 @@
 import streamlit as st
 import plotly.express as px
 
+from ai import analisar_vaga
+
 from analysis import (
     carregar_dados,
     limpar_dados,
@@ -246,4 +248,51 @@ st.dataframe(
             display_text="Acessar vaga"
         )
     }
+)
+
+# ANÁLISE COM INTELIGÊNCIA ARTIFICIAL
+
+st.divider()
+
+st.header("Análise inteligente de vagas")
+
+st.write(
+    "Selecione uma vaga para identificar "
+    "suas principais habilidades e requisitos."
+)
+
+st.caption(
+    "A descrição da vaga será enviada à API do Google Gemini."
+)
+
+vaga_id = st.selectbox(
+    "Selecione uma vaga",
+    options=df["id"].tolist(),
+    format_func=lambda id: (
+        df.loc[df["id"] == id, "titulo"].iloc[0]
+        + " — "
+        + df.loc[df["id"] == id, "empresa"].iloc[0]
+    )
+)
+
+vaga = df.loc[df["id"] == vaga_id].iloc[0]
+
+if st.button("Analisar com IA"):
+
+    with st.spinner("Analisando a vaga..."):
+
+        try:
+            resultado = analisar_vaga(
+                vaga["titulo"],
+                vaga["descricao"]
+            )
+
+            st.markdown(resultado)
+
+        except Exception as erro:
+            st.error(f"Erro ao analisar a vaga: {erro}")
+
+st.caption(
+    "A análise é gerada por IA e pode conter erros. "
+    "Consulte sempre a publicação original."
 )

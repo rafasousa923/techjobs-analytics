@@ -1,0 +1,20 @@
+# Ambiente virtual
+.venv/
+venv/
+
+# Cache do Python
+__pycache__/
+*.pyc
+
+# Variáveis de ambiente
+.env
+.streamlit/secrets.toml
+
+#Banco de dados local
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Configurações locais
+.vscode/

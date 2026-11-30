@@ -115,7 +115,12 @@ def contar_por_categoria():
     conexao = conectar()
     cursor = conexao.cursor()
 
-    cursor.execute("SELECT categoria, COUNT(*) FROM vagas GROUP BY categoria ORDER BY COUNT(*) DESC")
+    cursor.execute("""
+        SELECT categoria, COUNT(*) AS total
+        FROM vagas
+        GROUP BY categoria
+        ORDER BY total DESC
+    """)
 
     resultado = cursor.fetchall()
 
