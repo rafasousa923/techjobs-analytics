@@ -18,3 +18,13 @@ __pycache__/
 
 # Configurações locais
 .vscode/
+
+# Logs da aplicação
+*.log
+
+# Cache de testes
+.pytest_cache/
+
+# Relatórios de cobertura
+.coverage
+htmlcov/

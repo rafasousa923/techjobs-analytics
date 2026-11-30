@@ -3,6 +3,7 @@ import streamlit as st
 import plotly.express as px
 
 from ai import analisar_vaga
+from automation import atualizar_banco
 
 from analysis import (
     carregar_dados,
@@ -28,13 +29,32 @@ def obter_dados():
     df = carregar_dados()
     return limpar_dados(df)
 
-
-df = obter_dados()
-
 st.title("📊 TechJobs Analytics")
 st.write("Análise de vagas remotas de tecnologia.")
 
 st.caption("Fonte dos dados: Remotive")
+
+st.sidebar.header("Atualização dos dados")
+
+if st.sidebar.button("Atualizar vagas"):
+
+    with st.spinner("Coletando novas vagas..."):
+
+        sucesso = atualizar_banco()
+
+        if sucesso:
+            obter_dados.clear()
+
+            st.sidebar.success(
+                "Banco atualizado com sucesso!"
+            )
+
+        else:
+            st.sidebar.error(
+                "Não foi possível atualizar o banco."
+            )
+
+df = obter_dados()
 
 if df.empty:
     st.warning("Nenhuma vaga armazenada no banco.")
